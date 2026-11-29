@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="HW_10.ConsoleUI/HW_10.ConsoleUI.csproj" />
+  <Project Path="HW_10.Logic/HW_10.Logic.csproj" />
+  <Project Path="HW_10.Tests/HW_10.Tests.csproj" />
+  <Project Path="HW_10.WebUI/HW_10.WebUI.csproj" />
+</Solution>
