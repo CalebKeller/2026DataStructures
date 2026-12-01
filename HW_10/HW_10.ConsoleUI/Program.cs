@@ -52,3 +52,25 @@
 
 */
 
+using HW_10.Logic;
+
+public static class Program
+{
+    public static void Main(string[] args)
+    {
+        WeightedGraph cityCables = new WeightedGraph();
+        cityCables.AddEdge(0, 1, 7);
+        cityCables.AddEdge(0, 2, 9);
+        cityCables.AddEdge(0, 3, 14);
+        cityCables.AddEdge(0, 4, 12);
+        cityCables.AddEdge(3, 4, 10);
+        cityCables.AddEdge(1, 4, 15);
+        cityCables.AddEdge(1, 5, 20);
+        cityCables.AddEdge(2, 3, 5);
+        cityCables.AddEdge(2, 4, 13);
+        cityCables.AddEdge(4, 5, 25);
+
+        Console.WriteLine(cityCables.Print());
+    }
+}
+
