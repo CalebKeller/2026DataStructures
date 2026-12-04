@@ -5,7 +5,7 @@ public class DoublyLinkedListTests
     [Fact]
     public void ReverseListTest()
     {
-        DoublyLinkedList doublyLinkedList = new DoublyLinkedList(0);
+        Doubly_LinkedList doublyLinkedList = new Doubly_LinkedList(0);
 
         doublyLinkedList.Prepend(1);
         doublyLinkedList.Prepend(2);
@@ -21,7 +21,7 @@ public class DoublyLinkedListTests
     [Fact] 
     public void PartitionListTest() // May be finished later... Originally for HW3
     {
-        DoublyLinkedList doublyLinkedList = new DoublyLinkedList(5);
+        Doubly_LinkedList doublyLinkedList = new Doubly_LinkedList(5);
 
         doublyLinkedList.Prepend(8);
         doublyLinkedList.Prepend(13);

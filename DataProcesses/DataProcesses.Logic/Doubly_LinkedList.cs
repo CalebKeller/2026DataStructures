@@ -3,12 +3,12 @@
 using System.Runtime.CompilerServices;
 using System.Transactions;
 
-public class DoublyLinkedList
+public class Doubly_LinkedList
 {
     private Node head;
     private Node tail;
     private int length;
-    public DoublyLinkedList(int value)
+    public Doubly_LinkedList(int value)
     {
         Node newNode = new Node(value);
         head = newNode;
