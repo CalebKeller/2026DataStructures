@@ -11,10 +11,13 @@ public class Hash_Table
         {
             Key = key;
             Value = value;
+            /*
+            // this breaks things
             if (Next == null)
             {
                 Next = new HashNode("", 0);
             }
+            */
         }
     }
     private readonly HashNode[] dataMap;
@@ -24,7 +27,7 @@ public class Hash_Table
         dataMap = new HashNode[size];
     }
 
-    private int Hash(string key)
+    public int Hash(string key)
     {
         int hash = 0;
         foreach (char c in key)
@@ -56,6 +59,7 @@ public class Hash_Table
         }
         temp.Next = new HashNode(key, value);
     }
+    
     private bool FindNode(string key, out HashNode hashNode)
     {
         HashNode temp = dataMap[Hash(key)];
@@ -122,7 +126,7 @@ public class Hash_Table
         }
         return allKeys;
     }
-    public void PrintTable()
+    public string PrintTable()
     {
         string table = string.Empty;
         for (int i = 0; i < dataMap.Length; i++)
@@ -130,13 +134,19 @@ public class Hash_Table
             table += Convert.ToString(i + ": ");
             HashNode temp = dataMap[i];
             if (temp == null)
-                table = "null";
+                table += "| null |";
             while (temp != null)
             {
                 table += "[" + temp.Key + " = " + temp.Value + "] ";
                 temp = temp.Next;
             }
-            table += "\n";
+            if(i != dataMap.Length-1) table += $"{Environment.NewLine}";
         }
+        return table;
+    }
+
+    public int Get_DataMapLength()
+    {
+        return dataMap.Length;
     }
 }

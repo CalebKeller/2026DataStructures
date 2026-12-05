@@ -3,6 +3,7 @@
 using System.Runtime.CompilerServices;
 using System.Transactions;
 
+// Some of the code is from Professor Nishwa Tuniki
 public class Doubly_LinkedList
 {
     private Node head;
