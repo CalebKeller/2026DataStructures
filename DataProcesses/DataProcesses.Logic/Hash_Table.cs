@@ -27,7 +27,7 @@ public class Hash_Table
         dataMap = new HashNode[size];
     }
 
-    public int Hash(string key)
+    private int Hash(string key)
     {
         int hash = 0;
         foreach (char c in key)
