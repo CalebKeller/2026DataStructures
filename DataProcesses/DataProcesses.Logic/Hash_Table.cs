@@ -102,9 +102,9 @@ public class Hash_Table
             if (temp.Key.Equals(key))
             {
                 if (previous == null)
-                    dataMap[index] = temp.Next; // removing the first node in the bucket
+                    dataMap[index] = temp.Next;
                 else
-                    previous.Next = temp.Next; // skip over the removed node
+                    previous.Next = temp.Next;
                 return true;
             }
             previous = temp;
