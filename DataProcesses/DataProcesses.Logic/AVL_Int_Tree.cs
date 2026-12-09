@@ -1,28 +1,28 @@
 namespace DataProcesses.Logic;
 
-public class AVL_Tree
+public class AVL_Int_Tree
 {
-    public AVL_Node Root { get; private set; }
-    public AVL_Tree(int value)
+    public AVL_Int_Node Root { get; private set; }
+    public AVL_Int_Tree(int value)
     {
-        Root = new AVL_Node(value);
+        Root = new AVL_Int_Node(value);
     }
 
-    private int getHeight(AVL_Node node)
+    private int getHeight(AVL_Int_Node node)
     {
         if (node == null) return 0;
 
         return node.Height;
     }
-    private int getBalance(AVL_Node node)
+    private int getBalance(AVL_Int_Node node)
     {
         if (node == null) return 0;
 
         return getHeight(node.LeftChild) - getHeight(node.RightChild);
     }
-    private AVL_Node rightRotate(AVL_Node y) {
-        AVL_Node x = y.LeftChild;
-        AVL_Node temp = x.RightChild;
+    private AVL_Int_Node rightRotate(AVL_Int_Node y) {
+        AVL_Int_Node x = y.LeftChild;
+        AVL_Int_Node temp = x.RightChild;
 
         x.RightChild = y;
         y.LeftChild = temp;
@@ -33,9 +33,9 @@ public class AVL_Tree
         return x;
     }
 
-    private AVL_Node leftRotate(AVL_Node x) {
-        AVL_Node y = x.RightChild;
-        AVL_Node temp = y.LeftChild;
+    private AVL_Int_Node leftRotate(AVL_Int_Node x) {
+        AVL_Int_Node y = x.RightChild;
+        AVL_Int_Node temp = y.LeftChild;
 
         y.LeftChild = x;
         x.RightChild = temp;
@@ -49,11 +49,11 @@ public class AVL_Tree
     {
         Root = InsertNode(Root, value);
     }
-    private AVL_Node InsertNode(AVL_Node node, int value)
+    private AVL_Int_Node InsertNode(AVL_Int_Node node, int value)
     {
         if (node == null)
         {
-            return new AVL_Node(value);
+            return new AVL_Int_Node(value);
         }
 
         if (value < node.Value)
@@ -71,9 +71,9 @@ public class AVL_Tree
 
         return node;
     }
-    private AVL_Node minValueNode(AVL_Node node)
+    private AVL_Int_Node minValueNode(AVL_Int_Node node)
     {
-        AVL_Node current = node;
+        AVL_Int_Node current = node;
 
         while (current.LeftChild != null)
             current = current.LeftChild;
@@ -84,11 +84,11 @@ public class AVL_Tree
     {
         Root = RemoveNode(Root, value);
     }
-    private AVL_Node RemoveNode(AVL_Node node, int value)
+    private AVL_Int_Node RemoveNode(AVL_Int_Node node, int value)
     {
         if(node == null)
         {
-            return new AVL_Node();
+            return new AVL_Int_Node();
         }
 
         if (value < node.Value)
@@ -99,7 +99,7 @@ public class AVL_Tree
         {
             if (node.LeftChild == null || node.RightChild == null)
             {
-                AVL_Node temp = node.LeftChild != null ? node.LeftChild : node.RightChild;
+                AVL_Int_Node temp = node.LeftChild != null ? node.LeftChild : node.RightChild;
 
                 if (temp == null)
                     return null;
@@ -108,7 +108,7 @@ public class AVL_Tree
             }
             else
             {
-                AVL_Node temp = minValueNode(node.RightChild);
+                AVL_Int_Node temp = minValueNode(node.RightChild);
 
                 node.UpdateValue(temp.Value);
 
@@ -122,7 +122,7 @@ public class AVL_Tree
 
         return node;
     }
-    public string PrintPreOrder(AVL_Node node)
+    public string PrintPreOrder(AVL_Int_Node node)
     {
         if (node == null)
         {
@@ -141,7 +141,7 @@ public class AVL_Tree
 
         return treeDisplay;
     }
-    private AVL_Node Balance(AVL_Node node, int value)
+    private AVL_Int_Node Balance(AVL_Int_Node node, int value)
     {
         int balance = getBalance(node);
 
